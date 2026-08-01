@@ -31,6 +31,8 @@ pnpm lint:fix     # 全量 lint 修复
 pnpm format       # 全量格式化
 ```
 
+> 提交（`git commit`）时会自动触发 husky pre-commit：lint-staged 对暂存文件跑 `prettier` + `eslint --fix`；存在无法自动修复的问题会**阻止提交**。
+
 ## 验证实验：亲眼看到约束生效
 
 在**本目录**用 Claude Code 打开本项目后（这样它才能读到本项目的 `CLAUDE.md` 和 hook）：
@@ -51,4 +53,4 @@ pnpm format       # 全量格式化
 
 - **新增格式/规则偏好** → 写进 `.prettierrc.json` / `eslint.config.js`（可被工具强制）。
 - **新增无法 lint 的规范**（命名、架构、错误处理） → 写进 `CLAUDE.md`。
-- **接入 pre-commit / CI** → 复用 `pnpm verify`：husky pre-commit 跑 `pnpm lint`，GitHub Actions 在 PR 上跑 `pnpm verify`。
+- **接入 pre-commit / CI** → ✅ 已接入：husky pre-commit（`.husky/pre-commit`）经 lint-staged 对暂存文件跑 `prettier` + `eslint --fix`；GitHub Actions（`.github/workflows/ci.yml`）在 push/PR 上跑 `pnpm verify`。
